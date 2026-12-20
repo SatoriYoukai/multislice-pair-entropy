@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The sharp pair entropy constant on every multislice}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\rr}{\mathbf r}
+\setlength{\emergencystretch}{2em}
+\title{The sharp pair entropy constant on every multislice}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We determine the optimal constant for the sum of the two-site conditional
+entropies on words with arbitrary prescribed positive colour multiplicities.
+The answer is the minimum over identifications of colours proposed by
+Bristiel and Caputo. We obtain the lower bound by successively merging
+two colour classes with the least energy per pair of sites. These
+energies form a nondecreasing sequence, which allows the sharp binary
+inequalities to be summed without loss. We also reduce the minimum
+over set partitions to at most $m-1$ tests for $m$ colours.
+\end{abstract}
+
+\section{The formula}
+
+Let $m\ge 2$, let $\rr=(r_1,\ldots,r_m)$ be a vector of positive
+integers, and put $n=\sum_i r_i$. The multislice $\Omega_{\rr}$ is
+the set of words of length $n$ in which colour $i$ occurs $r_i$ times.
+Let $\mu$ be uniform on $\Omega_{\rr}$. For $f:\Omega_{\rr}\to[0,\infty)$
+write $f^{ab}(w)=f(w^{ab})$, where $w^{ab}$ exchanges the letters in
+positions $a,b$. With $\Phi(t)=t\log t$, $\Phi(0)=0$, and natural logarithms,
+set
+\[
+ \Ent_\mu(f)=\mu[\Phi(f)]-\Phi(\mu[f]),\qquad
+ \psi(s,t)=\frac{\Phi(s)+\Phi(t)}2-\Phi\left(\frac{s+t}2\right).
+\]
+Given all positions except $a,b$, there is either a unique completion
+or a uniform choice between two completions. Thus the sum of the mean
+conditional entropies with unit weight on every unordered pair is
+\[
+ \Q_{\rr}(f)=\sum_{1\le a<b\le n}\mu[\psi(f,f^{ab})].
+\]
+Let $\kappa(\rr)$ be the largest constant for which
+$\kappa(\rr)\Ent_\mu(f)\le \Q_{\rr}(f)$ holds for every such $f$.
+
+A partition $\PP$ of $[m]=\{1,\ldots,m\}$ identifies the colours in
+each block $A$ to give a single colour of multiplicity $R_A=\sum_{i\in A}r_i$.
+Write
+\[
+ L(\PP)=\log\frac{n!}{\prod_{A\in\PP}R_A!},
+ \qquad
+ d(\PP)=\sum_{\{A,B\}\subseteq\PP} R_A R_B
+       =\frac12\sum_{A\in\PP}R_A(n-R_A),
+\]
+where the first sum runs over unordered pairs of distinct blocks.
+These are the logarithm of the number of resulting words and the
+number of exchanges changing any one such word, respectively.
+
+\begin{theorem}\label{thm:main}
+For every $\rr$ as above,
+\begin{equation}\label{eq:main}
+ \kappa(\rr)=(\log 2)\min_{\PP:\,|\PP|\ge 2}\frac{d(\PP)}{L(\PP)}.
+\end{equation}
+For any minimizing partition, the indicator of all refinements of
+a fixed word in its block colours attains equality.
+\end{theorem}
+
+This proves the conjecture of Bristiel and Caputo
+\cite[Remark~4.2, equation~(4.19)]{BC}. Their Theorems~1.9 and~1.12
+give the permutation and binary cases. Vaseghi \cite{Vaseghi} treated
+equal multiplicities by conditioning on the positions of one colour
+and averaging over that colour. We instead use a sequence of
+two-colour conditional spaces chosen separately for each $f$.
+We give a proof of the binary input in Section~\ref{sec:binary}.
+
+The partition into single colours is allowed in \eqref{eq:main}, but
+can fail to minimize it. For instance, $\rr=(4,4,1)$ has $630$ words
+and degree $24$. Merging the two colours of multiplicity four gives
+$9$ words and degree $8$. This improves the bound since $630<9^3$.
+
+\section{Successive mergers}
+
+Fix $f$. For a uniform original word $w$, let $w_\PP$ be its word of
+block colours, with law $\mu_\PP$. Each such word has exactly
+$\prod_{A\in\PP}(R_A!/\prod_{i\in A}r_i!)$ original refinements.
+Consequently $\mu_\PP$ is uniform. Write
+\[
+ f_\PP(u)=\E_\mu[f(w)\mid w_\PP=u],\qquad
+ H(\PP)=\Ent_{\mu_\PP}(f_\PP).
+\]
+For disjoint nonempty sets of colours $A,B$, write $I_{ab}^{A,B}(w)$
+for the indicator that one of $w_a,w_b$ lies in $A$ and the other in $B$.
+Define
+\[
+ W(A,B)=\sum_{a<b}\mu[I_{ab}^{A,B}\,\psi(f,f^{ab})],
+ \qquad x(A,B)=\frac{W(A,B)}{R_A R_B}.
+\]
+Here $R_A$ denotes the sum of multiplicities over any set $A$.
+Crucially, $W$ always uses the original $f$. It is nonnegative,
+symmetric and additive over disjoint unions in each argument.
+
+\begin{lemma}\label{lem:step}
+Suppose $\PP'$ is formed from $\PP$ by merging blocks $A,B$. Then
+\[
+ (\log 2)\bigl(H(\PP)-H(\PP')\bigr)
+ \le x(A,B)\bigl(L(\PP)-L(\PP')\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Fix a $\PP'$-word $v$. Its $\PP$-refinements are uniform binary
+assignments of $A,B$ to the $R_A+R_B$ positions labelled $A\cup B$,
+with $R_A$ copies of $A$. On these assignments, $f_\PP$ has mean
+$f_{\PP'}(v)$. Averaging their entropy over $v$ gives
+$H(\PP)-H(\PP')$ by expansion of the two entropies. Also
+\[
+ L(\PP)-L(\PP')=\log\binom{R_A+R_B}{R_A}.
+\]
+By Theorem~\ref{thm:binary} on each of these binary spaces, it
+therefore suffices to bound their average pair energy by $W(A,B)$.
+
+For each fixed $a,b$, swapping them maps the original refinements of
+$u$ bijectively onto those of $u^{ab}$. Hence
+$f_\PP(u^{ab})=\E_\mu[f^{ab}\mid w_\PP=u]$. Joint convexity of $\psi$
+(proved in Section~\ref{sec:binary}) gives
+\[
+ \psi(f_\PP(u),f_\PP(u^{ab}))
+ \le \E_\mu[\psi(f,f^{ab})\mid w_\PP=u].
+\]
+The indicator $I_{ab}^{A,B}$ is determined by $u$. Multiplying by it,
+averaging and summing over $a<b$ gives the required bound. Indeed, the
+indicator selects precisely the exchanges of unlike labels within the
+binary space, and like labels give zero energy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set
+\[
+ T=\max_{\PP:\,|\PP|\ge2}\frac{L(\PP)}{d(\PP)}.
+\]
+In this finite maximum both quantities are positive. Thus $L(\PP)\le
+T d(\PP)$ for all partitions, including the one-block partition where
+both sides vanish.
+
+Start with the partition $\PP_0$ into single colours. At step $k$,
+choose distinct blocks $A,B$ in $\PP_k$ minimizing $x(A,B)$, record
+$x_k=x(A,B)$ and merge them to obtain $\PP_{k+1}$. Break ties
+arbitrarily. The process ends at $\PP_h$ with $h=m-1$. For every
+remaining block $C$,
+\[
+ x(A\cup B,C)=\frac{R_A x(A,C)+R_B x(B,C)}{R_A+R_B}\ge x_k.
+\]
+All other pairs retain their previous values, so
+$0=x_{-1}\le x_0\le\cdots\le x_{h-1}$, where we set $x_{-1}=0$.
+
+Write $L_k=L(\PP_k)$ and $d_k=d(\PP_k)$. At the same step $d_k-d_{k+1}
+=R_A R_B$, and the sum of $W$ over all pairs of blocks decreases
+by exactly $W(A,B)$ by additivity. Initially this sum is $\Q_{\rr}(f)$,
+since exchanges of identical colours contribute zero. It ends at zero.
+Consequently
+\[
+ \Q_{\rr}(f)=\sum_{k=0}^{h-1} x_k(d_k-d_{k+1}).
+\]
+Now $H(\PP_0)=\Ent_\mu(f)$ and $H(\PP_h)=L_h=d_h=0$.
+Summing Lemma~\ref{lem:step} and collecting coefficients gives
+\begin{align*}
+ (\log 2)\Ent_\mu(f)
+ &\le \sum_{k=0}^{h-1} x_k(L_k-L_{k+1})
+  =\sum_{k=0}^{h-1} (x_k-x_{k-1})L_k\\
+ &\le T\sum_{k=0}^{h-1} (x_k-x_{k-1})d_k
+  = T\Q_{\rr}(f).
+\end{align*}
+The ordering of the mergers makes every coefficient in the second
+sum nonnegative. The constant $T$ is independent of that ordering.
+
+For sharpness fix $\PP$ with at least two blocks and a $\PP$-word $u$.
+Set $f(w)=\mathbf 1_{\{w_\PP=u\}}$ and $p=\exp(-L(\PP))$.
+Then $\Ent_\mu(f)=pL(\PP)>0$. For each of the $d(\PP)$ pairs
+changing $u$, the two events $w_\PP=u$ and $w_\PP=u^{ab}$ are disjoint
+and each has probability $p$. The kernel is $\psi(1,0)=(\log 2)/2$
+on their union and zero elsewhere. All other pairs have zero energy.
+Thus $\Q_{\rr}(f)=p\,d(\PP)\log 2$. Taking a maximizer of $L/d$
+proves \eqref{eq:main} and the equality assertion.
+\end{proof}
+
+\section{Which identifications need to be tested?}
+
+\begin{corollary}\label{cor:short}
+Order the colours so that $r_1\ge\cdots\ge r_m$. In \eqref{eq:main}
+it suffices to use the $m-1$ profiles
+\[
+ (r_1+\cdots+r_k,r_{k+1},\ldots,r_m),\qquad 1\le k<m.
+\]
+\end{corollary}
+\begin{proof}
+Use $T$ from the proof of the theorem. For positive integers $x,y$ put
+\[
+ b(x,y)=\frac{1}{xy}\log\binom{x+y}x
+       =\frac1{xy}\sum_{i=1}^x\sum_{j=1}^y
+                 \log\frac{i+j}{i+j-1}.
+\]
+The second equality follows by telescoping the products. This rectangular
+average decreases strictly in each argument, since each new row or column
+is strictly smaller, entry by entry, than the preceding one.
+
+For all partitions the score $L-Td$ is nonpositive. Merging blocks of
+sizes $x,y$ changes it by $xy(T-b(x,y))$. Fix a maximizing partition
+for $L/d$, so its score is zero. Suppose it has a block containing
+at least two colours. Split off any one colour of multiplicity $x$,
+leaving mass $y>0$ in the block. Since the split cannot increase
+the score, $T-b(x,y)\ge0$. If some other original block of the partition
+has mass $z>x$, merging it with the remainder of mass $y$ after the split
+would increase the score by
+\[
+ zy(T-b(z,y))>xy(T-b(x,y)).
+\]
+This exceeds the loss in the split and contradicts maximality.
+
+Thus each individual multiplicity in a nonsingleton block is at least
+the total mass of every other block. Two nonsingleton blocks would
+each have strictly greater mass than the other. Hence there is at most
+one, and it consists of the largest multiplicities, up to choices among
+ties. If all blocks are singletons, use $k=1$.
+\end{proof}
+
+\section{The binary inequality}\label{sec:binary}
+
+We give a self-contained proof of the Bernoulli--Laplace theorem of
+Bristiel and Caputo \cite[Theorem~1.12]{BC}. We follow their conditioning
+argument, also given in \cite[Appendix~A]{Vaseghi}, with a short calculus
+proof of the two-point estimate.
+
+\begin{theorem}\label{thm:binary}
+Let $q\ge 2$, $1\le s<q$, and let $\nu$ be uniform on binary words of
+length $q$ with $s$ ones. For every nonnegative $g$ on these words,
+\[
+ s(q-s)\log 2\,\Ent_\nu(g)
+ \le \log\binom qs\,\Q_{(s,q-s)}(g).
+\]
+Every singleton indicator attains equality.
+\end{theorem}
+
+\begin{proof}
+For $0<p<1$ put $h(p)=-\Phi(p)-\Phi(1-p)$, extended continuously to
+$[0,1]$, and set
+\[
+ \psi_p(a,b)=p\Phi(a)+(1-p)\Phi(b)-\Phi(pa+(1-p)b).
+\]
+This kernel is jointly convex. Indeed, its second derivative along
+$(x,y)$ at $a,b>0$ is $p(1-p)(bx-ay)^2/[ab(pa+(1-p)b)]$, and continuity
+extends convexity to the boundary. We claim that for $a,b\ge 0$,
+\begin{equation}\label{eq:binary-sym}
+ \frac{\psi_p(a,b)+\psi_p(b,a)}2
+ \le \frac{h(p)}{\log 2}\,\psi(a,b).
+\end{equation}
+Write $A(u)=\log 2-h((1+u)/2)$ for $-1\le u\le1$.
+For fixed $v\in[0,1]$ put $c=A(v)/\log 2\le1$ and $F(u)=A(uv)-cA(u)$.
+Then $F(0)=F(1)=F'(0)=0$, and for $0<u<1$,
+\[
+ F''(u)=\frac{v^2-c-v^2(1-c)u^2}{(1-u^2v^2)(1-u^2)}.
+\]
+If $F(z)<0$ for some $0<z<1$, the mean value theorem on $[0,z]$ and
+$[z,1]$ gives $0<x<z<y<1$ with $F'(x)<0<F'(y)$. Applying it to $F'$
+on $[0,x]$ and $[x,y]$ gives $0<r<x<t<y$ with $F''(r)<0<F''(t)$,
+contradicting the nonincreasing numerator. Thus $A(uv)\ge cA(u)$ on
+$[0,1]$. When $a+b>0$, take $u=|a-b|/(a+b)$ and $v=|2p-1|$.
+Since $A$ is even, the left side of \eqref{eq:binary-sym} is
+$(a+b)(A(u)-A(uv))/2$, while $\psi(a,b)=(a+b)A(u)/2$. This proves
+\eqref{eq:binary-sym}, including the trivial case $a=b=0$.
+
+We induct on $q$, the case $q=2$ being immediate since the only pair
+resamples the whole word. Write $\eta_x$ for the bit at position $x$,
+$g^{xy}(\eta)=g(\eta^{xy})$, $p=s/q$, $N=\binom qs$ and
+$Q=\Q_{(s,q-s)}(g)$. Expanding the entropy definition gives
+\[
+ \Ent_\nu(g)
+ =\frac1q\sum_x \E_\nu[\Ent(g\mid\eta_x)]
+  +\frac1q\sum_x \Ent_\nu(\E_\nu[g\mid\eta_x]).
+\]
+Given $\eta_x=1$ or $0$, the remaining word is uniform with $s-1$ or
+$s$ ones, respectively. For each word and each unequal pair, the
+positions outside the pair include $s-1$ ones and $q-s-1$ zeros. Hence
+induction on the conditional spaces gives
+\[
+ \frac1q\sum_x \E_\nu[\Ent(g\mid\eta_x)]
+ \le \left(\frac{\log\binom{q-1}{s-1}}{q(q-s)}
+          +\frac{\log\binom{q-1}s}{qs}\right)\frac{Q}{\log 2}
+ =\frac{(\log N-h(p))Q}{s(q-s)\log 2}.
+\]
+A one-word conditional space contributes zero, as does its displayed
+logarithm. The last equality uses $\binom{q-1}{s-1}=pN$ and
+$\binom{q-1}s=(1-p)N$.
+
+Starting with a uniform word given $\eta_x=1$, exchange $x$ with a
+uniformly chosen zero at $y$. This gives the uniform law given
+$\eta_x=0$, since each output has exactly $s$ reverse choices. The
+entropy of the conditional mean at $x$ is $\psi_p$ of the two conditional
+means in that order. Convexity applied to this coupling therefore gives
+\[
+ \frac1q\sum_x \Ent_\nu(\E_\nu[g\mid\eta_x])
+ \le \frac1{s(q-s)}\sum_{x\ne y}
+ \E_\nu\!\left[\eta_x(1-\eta_y)\psi_p(g,g^{xy})\right].
+\]
+The involution $(\eta,x,y)\mapsto(\eta^{xy},y,x)$ preserves the weight
+and reverses the arguments of $\psi_p$. We may thus symmetrize the
+kernel and apply \eqref{eq:binary-sym}. Each unequal unordered pair
+occurs in exactly one orientation per word, so the last bound is at
+most $h(p)Q/[s(q-s)\log 2]$. Adding the two estimates proves the
+inequality. For a singleton indicator, the entropy is $(\log N)/N$
+and each of the $s(q-s)$ pairs changing the chosen word contributes
+$(\log 2)/N$ to the energy, proving equality.
+\end{proof}
+
+
+\section*{Formalization}
+The Lean~4 project accompanying this paper addresses
+Theorem~\ref{thm:main}. Its documentation lists the checked statements
+and their hypotheses. The reduction to $m-1$ tests in
+Corollary~\ref{cor:short} is a separate paper proof.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, drafted the
+manuscript, wrote the Lean code and performed internal AI reviews.
+No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{BC}
+A.~Bristiel and P.~Caputo,
+\emph{Entropy inequalities for random walks and permutations},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), 54--81.
+\href{https://doi.org/10.1214/22-AIHP1267}{doi:10.1214/22-AIHP1267}.
+References to equations and results use
+\href{https://arxiv.org/abs/2109.06009v3}{arXiv:2109.06009v3}.
+
+\bibitem{Vaseghi}
+S.~Vaseghi,
+\emph{Exact entropy constants for balanced multislices},
+preprint, 15 November 2026.
+\href{https://doi.org/10.5281/zenodo.24247349}{doi:10.5281/zenodo.24247349}.
+
+\end{thebibliography}
+\end{document}
+
